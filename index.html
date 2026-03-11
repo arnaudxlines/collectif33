@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>French Artists Collective — Brand Guidelines</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Barlow:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #002bff;
+    --red: #e20613;
+    --white: #FFFFFF;
+    --black: #111111;
+    --grey: #AAAAAA;
+    --light: #F4F4F4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 48px; background: var(--white); border-bottom: 1px solid #E0E0E0;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  nav ul { display: flex; gap: 36px; list-style: none; }
+  nav ul a { text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); transition: color .2s; }
+  nav ul a:hover { color: var(--blue); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--blue);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 120px 48px 80px; position: relative; overflow: hidden;
+  }
+  .hero-bg { position: absolute; right: -80px; top: 50%; transform: translateY(-50%); opacity: 0.08; pointer-events: none; }
+  .hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 24px; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(52px, 8vw, 110px); line-height: 1; color: var(--white); max-width: 900px; margin-bottom: 32px; }
+  .hero h1 em { font-style: italic; color: rgba(255,255,255,0.45); }
+  .hero-sub { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.75); max-width: 480px; line-height: 1.7; }
+  .hero-cross { position: absolute; bottom: 48px; left: 48px; color: var(--red); font-size: 80px; line-height: 1; font-weight: 300; }
+
+  /* SECTIONS */
+  section { padding: 96px 48px; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--grey); margin-bottom: 48px; display: flex; align-items: center; gap: 16px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: #E0E0E0; max-width: 80px; }
+  h2 { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; margin-bottom: 48px; }
+
+  /* LOGO GRID */
+  .logo-section { background: var(--light); }
+  .logo-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+  .logo-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 40px 40px; gap: 24px; min-height: 280px; }
+  .logo-card.bg-white { background: var(--white); }
+  .logo-card.bg-blue { background: var(--blue); }
+  .logo-card.bg-black { background: var(--black); }
+  .logo-card svg { width: 100%; max-width: 360px; height: auto; }
+  .logo-card-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; color: var(--grey); align-self: flex-start; margin-top: auto; }
+  .logo-card.bg-blue .logo-card-label, .logo-card.bg-black .logo-card-label { color: rgba(255,255,255,0.4); }
+
+  /* COLORS */
+  .colors-section { background: var(--white); }
+  .color-swatches { display: flex; overflow: hidden; }
+  .swatch { flex: 1; height: 200px; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; transition: flex .4s cubic-bezier(.77,0,.18,1); }
+  .swatch:hover { flex: 2; }
+  .swatch-name { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .swatch-hex { font-family: 'DM Mono', monospace; font-size: 12px; margin-top: 4px; opacity: 0.7; }
+  .swatch-blue { background: var(--blue); color: white; }
+  .swatch-red { background: var(--red); color: white; }
+  .swatch-black { background: var(--black); color: white; }
+  .swatch-white { background: var(--white); color: var(--black); border: 1px solid #E0E0E0; }
+  .swatch-grey { background: #CCCCCC; color: var(--black); }
+
+  /* TYPO */
+  .type-section { background: var(--light); }
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .type-weights { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+  .type-weight-row { display: flex; align-items: baseline; gap: 16px; }
+  .type-weight-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--grey); width: 60px; }
+
+  /* USAGE */
+  .usage-section { background: var(--white); }
+  .usage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .usage-card { border: 1px solid #E0E0E0; border-radius: 2px; overflow: hidden; }
+  .usage-card-visual { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; padding: 16px; }
+  .usage-card-visual svg { width: 100%; max-width: 300px; height: auto; }
+  .usage-card-info { padding: 20px 24px; border-top: 1px solid #E0E0E0; }
+  .usage-card-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .usage-card-desc { font-size: 12px; color: var(--grey); line-height: 1.5; }
+  .do { border-top: 3px solid var(--blue); }
+  .dont { border-top: 3px solid var(--red); }
+  .dont-line { position: absolute; width: 140%; height: 2px; background: var(--red); top: 50%; left: -20%; transform: rotate(-10deg); opacity: 0.65; pointer-events: none; }
+
+  /* PATTERN */
+  .pattern-section { background: var(--black); color: var(--white); overflow: hidden; }
+  .pattern-section h2 { color: var(--white); }
+  .pattern-section .section-label { color: rgba(255,255,255,0.3); }
+  .pattern-section .section-label::after { background: rgba(255,255,255,0.1); }
+  .pc { border-radius: 50%; }
+  .pc.blue { background: var(--blue); }
+  .pc.red { background: var(--red); }
+  .pc.grey { background: #555; }
+  .pc.sm { width: 24px; height: 24px; }
+  .pc.md { width: 40px; height: 40px; }
+  .pc.lg { width: 64px; height: 64px; }
+
+  /* APPS */
+  .app-section { background: var(--light); }
+  .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .app-card { border-radius: 2px; overflow: hidden; min-height: 280px; display: flex; align-items: center; justify-content: center; position: relative; padding: 40px; }
+  .app-card svg { width: 100%; max-width: 340px; height: auto; }
+  .app-card-blue { background: var(--blue); }
+  .app-card-black { background: var(--black); }
+  .app-card-white { background: var(--white); border: 1px solid #E0E0E0; }
+
+  /* FOOTER */
+  footer { background: var(--blue); color: var(--white); padding: 64px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-title { font-family: 'DM Serif Display', serif; font-size: 32px; }
+  .footer-meta { font-size: 12px; opacity: 0.5; letter-spacing: 0.1em; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .fade-up { animation: fadeUp .8s ease both; }
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .2s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="158 148 380 220" height="30">
+      <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/>
+      <rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+      <rect fill="#002bff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+      <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+      <line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+    </svg>
+    <span style="font-family:'Barlow',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;color:var(--blue);text-transform:uppercase;">French Artists Collective</span>
+  </div>
+  <ul>
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#colors">Couleurs</a></li>
+    <li><a href="#typography">Typographie</a></li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#applications">Applications</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-bg" xmlns="http://www.w3.org/2000/svg" viewBox="158 148 380 220" width="700">
+    <rect fill="white" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/>
+    <rect fill="white" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+    <rect fill="white" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+    <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="white" stroke-width="3.97" stroke-miterlimit="10"/>
+    <line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="white" stroke-width="3.97" stroke-miterlimit="10"/>
+  </svg>
+  <div class="fade-up"><p class="hero-label">Brand Guidelines — 2026</p></div>
+  <h1 class="fade-up delay-1">French<br/><em>Artists</em><br/>Collective</h1>
+  <p class="hero-sub fade-up delay-2">Un guide complet pour l'utilisation cohérente et intentionnelle de notre identité visuelle.</p>
+  <span class="hero-cross">+</span>
+</section>
+
+<!-- LOGO -->
+<section class="logo-section" id="logo">
+  <div class="section-label">01 — Logo</div>
+  <h2>Notre Marque</h2>
+  <p style="max-width:560px;font-size:16px;line-height:1.7;color:#555;margin-bottom:64px;">
+    Le logo combine une croix rouge et deux constellations de points carrés arrondis bleus, représentant la communauté d'artistes — des individualités formant un tout cohérent.
+  </p>
+
+  <div class="logo-grid">
+    <!-- Fond blanc -->
+    <div class="logo-card bg-white">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260">
+        <text style="fill:#002bff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+        <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/>
+        <rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+        <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10" fill="#e20613"/>
+        <line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10" fill="#e20613"/>
+      </svg>
+      <span class="logo-card-label">Fond blanc</span>
+    </div>
+
+    <!-- Fond bleu -->
+    <div class="logo-card bg-blue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260">
+        <text style="fill:#ffffff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+        <rect fill="#ffffff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/>
+        <rect fill="#ffffff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#ffffff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+        <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10" fill="#e20613"/>
+        <line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10" fill="#e20613"/>
+      </svg>
+      <span class="logo-card-label">Fond bleu</span>
+    </div>
+
+    <!-- Fond noir -->
+    <div class="logo-card bg-black">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260">
+        <text style="fill:#ffffff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+        <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/>
+        <rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+        <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10" fill="#e20613"/>
+        <line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10" fill="#e20613"/>
+      </svg>
+      <span class="logo-card-label">Fond noir</span>
+    </div>
+  </div>
+
+  <!-- Anatomy -->
+  <div style="margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+    <div>
+      <h3 style="font-family:'DM Serif Display',serif;font-size:28px;margin-bottom:24px;">Anatomie du logo</h3>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 110 460 310" width="420">
+        <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/>
+        <rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+        <rect fill="#002bff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+        <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+        <line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+        <!-- annotations -->
+        <line x1="220" y1="193" x2="155" y2="125" stroke="#AAAAAA" stroke-width="1" stroke-dasharray="5 3"/>
+        <text font-family="DM Mono, monospace" font-size="11" fill="#AAAAAA" x="110" y="120">Croix +</text>
+        <line x1="492" y1="253" x2="555" y2="220" stroke="#AAAAAA" stroke-width="1" stroke-dasharray="5 3"/>
+        <text font-family="DM Mono, monospace" font-size="11" fill="#AAAAAA" x="518" y="215">Points</text>
+      </svg>
+    </div>
+    <div>
+      <div style="margin-bottom:28px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <div style="width:14px;height:14px;background:var(--red);border-radius:50%;flex-shrink:0;"></div>
+          <strong style="font-size:13px;">La Croix — Symbole d'addition</strong>
+        </div>
+        <p style="font-size:14px;color:#666;line-height:1.6;padding-left:26px;">Représente le rassemblement et l'union d'artistes. En rouge vif pour l'énergie et la passion artistique.</p>
+      </div>
+      <div style="margin-bottom:28px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <div style="width:14px;height:14px;background:var(--blue);border-radius:3px;flex-shrink:0;"></div>
+          <strong style="font-size:13px;">Les Points — La communauté</strong>
+        </div>
+        <p style="font-size:14px;color:#666;line-height:1.6;padding-left:26px;">Deux constellations de carrés arrondis bleus. Chaque point est un artiste individuel ; ensemble ils forment un tout.</p>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <div style="width:14px;height:3px;background:var(--black);flex-shrink:0;"></div>
+          <strong style="font-size:13px;">Le Wordmark — New Science Serif</strong>
+        </div>
+        <p style="font-size:14px;color:#666;line-height:1.6;padding-left:26px;">Police serif contemporaine, sobre et lisible. Toujours alignée à droite du symbole.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section class="colors-section" id="colors">
+  <div class="section-label">02 — Couleurs</div>
+  <h2>Palette Chromatique</h2>
+  <div class="color-swatches">
+    <div class="swatch swatch-blue"><span class="swatch-name">Bleu Collectif</span><span class="swatch-hex">#002BFF</span></div>
+    <div class="swatch swatch-red"><span class="swatch-name">Rouge Élan</span><span class="swatch-hex">#E20613</span></div>
+    <div class="swatch swatch-black"><span class="swatch-name">Noir Encre</span><span class="swatch-hex">#111111</span></div>
+    <div class="swatch swatch-white"><span class="swatch-name">Blanc Toile</span><span class="swatch-hex">#FFFFFF</span></div>
+    <div class="swatch swatch-grey"><span class="swatch-name">Gris Neutre</span><span class="swatch-hex">#CCCCCC</span></div>
+  </div>
+  <div style="margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;">
+    <div><div style="height:80px;background:var(--blue);margin-bottom:16px;border-radius:2px;"></div><p style="font-size:13px;font-weight:600;margin-bottom:4px;">Couleur primaire</p><p style="font-size:12px;color:#666;line-height:1.6;">Le bleu est la couleur dominante, synonyme de confiance et de profondeur créative.</p></div>
+    <div><div style="height:80px;background:var(--red);margin-bottom:16px;border-radius:2px;"></div><p style="font-size:13px;font-weight:600;margin-bottom:4px;">Couleur d'accent</p><p style="font-size:12px;color:#666;line-height:1.6;">Le rouge est réservé à la croix et aux accents expressifs. Énergie et contraste.</p></div>
+    <div><div style="height:80px;background:linear-gradient(135deg,var(--black) 50%,var(--white) 50%);margin-bottom:16px;border-radius:2px;border:1px solid #E0E0E0;"></div><p style="font-size:13px;font-weight:600;margin-bottom:4px;">Neutres</p><p style="font-size:12px;color:#666;line-height:1.6;">Noir et blanc assurent lisibilité et neutralité des fonds.</p></div>
+  </div>
+</section>
+
+<!-- TYPO -->
+<section class="type-section" id="typography">
+  <div class="section-label">03 — Typographie</div>
+  <h2>Système Typographique</h2>
+  <div class="type-grid">
+    <div>
+      <div style="font-family:'DM Serif Display',serif;font-size:clamp(48px,6vw,80px);line-height:0.95;color:var(--blue);margin-bottom:24px;letter-spacing:-0.02em;">DM Serif<br/>Display</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:clamp(48px,6vw,80px);font-style:italic;line-height:0.95;color:var(--red);margin-bottom:24px;">Italic</div>
+      <p style="font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey);">Titres & Affichage — Serif</p>
+    </div>
+    <div>
+      <p style="font-family:'Barlow',sans-serif;font-size:18px;line-height:1.7;font-weight:300;margin-bottom:12px;">Barlow est notre police de corps — claire, moderne et polyvalente.</p>
+      <p style="font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey);">Barlow — Corps & Interface</p>
+      <div class="type-weights">
+        <div class="type-weight-row"><span class="type-weight-label">300</span><span style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:300;">Light — Texte courant</span></div>
+        <div class="type-weight-row"><span class="type-weight-label">400</span><span style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:400;">Regular — Corps principal</span></div>
+        <div class="type-weight-row"><span class="type-weight-label">600</span><span style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:600;">SemiBold — Sous-titres</span></div>
+        <div class="type-weight-row"><span class="type-weight-label">900</span><span style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:900;">Black — Emphase forte</span></div>
+      </div>
+      <div style="margin-top:32px;">
+        <p style="font-family:'DM Mono',monospace;font-size:14px;margin-bottom:8px;color:var(--blue);">DM Mono — Données & Labels</p>
+        <p style="font-family:'DM Mono',monospace;font-size:12px;color:#666;">#002BFF · 16px · 1.7 line-height</p>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:80px;border-top:1px solid #DDD;padding-top:48px;">
+    <h3 style="font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:32px;color:var(--grey);">Échelle typographique</h3>
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid #EEE;padding-bottom:20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--grey);width:80px;">H1 — 96px</span><span style="font-family:'DM Serif Display',serif;font-size:64px;line-height:1;color:var(--blue);">Grand Titre</span></div>
+      <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid #EEE;padding-bottom:20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--grey);width:80px;">H2 — 48px</span><span style="font-family:'DM Serif Display',serif;font-size:40px;line-height:1;">Section Title</span></div>
+      <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid #EEE;padding-bottom:20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--grey);width:80px;">Body — 16px</span><span style="font-size:16px;font-weight:300;color:#555;">Corps de texte — lisible et aéré, optimisé pour la lecture longue.</span></div>
+      <div style="display:flex;align-items:baseline;gap:24px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--grey);width:80px;">Label — 11px</span><span style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey);">Label de navigation — tout en majuscules</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- USAGE -->
+<section class="usage-section" id="usage">
+  <div class="section-label">04 — Usage</div>
+  <h2>Règles d'Usage</h2>
+  <div class="usage-grid">
+
+    <!-- DO: blanc -->
+    <div class="usage-card do">
+      <div class="usage-card-visual" style="background:var(--light);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260">
+          <text style="fill:#002bff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+          <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+          <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+        </svg>
+      </div>
+      <div class="usage-card-info"><p class="usage-card-title" style="color:var(--blue);">✓ À faire</p><p class="usage-card-desc">Utiliser le logo sur fonds blanc, bleu ou noir avec les couleurs officielles.</p></div>
+    </div>
+
+    <!-- DONT: gris -->
+    <div class="usage-card dont">
+      <div class="usage-card-visual" style="background:#FFF0F0;position:relative;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260" style="opacity:0.4;">
+          <text style="fill:#888;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+          <rect fill="#888" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="#888" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#888" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+          <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#888" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#888" stroke-width="3.97" stroke-miterlimit="10"/>
+        </svg>
+        <div class="dont-line"></div>
+      </div>
+      <div class="usage-card-info"><p class="usage-card-title" style="color:var(--red);">✗ À éviter</p><p class="usage-card-desc">Ne pas modifier les couleurs — pas de version grise ou monochrome.</p></div>
+    </div>
+
+    <!-- DONT: rotation -->
+    <div class="usage-card dont">
+      <div class="usage-card-visual" style="background:#FFF0F0;position:relative;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="158 148 380 220" style="opacity:0.45;transform:rotate(22deg);max-width:160px;">
+          <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+          <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+        </svg>
+        <div class="dont-line" style="transform:rotate(-15deg);"></div>
+      </div>
+      <div class="usage-card-info"><p class="usage-card-title" style="color:var(--red);">✗ À éviter</p><p class="usage-card-desc">Ne jamais faire pivoter, déformer ou étirer le logo.</p></div>
+    </div>
+
+    <!-- DO: bleu -->
+    <div class="usage-card do">
+      <div class="usage-card-visual" style="background:var(--blue);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260">
+          <text style="fill:#ffffff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+          <rect fill="#ffffff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="#ffffff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+          <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+        </svg>
+      </div>
+      <div class="usage-card-info"><p class="usage-card-title" style="color:var(--blue);">✓ À faire</p><p class="usage-card-desc">Sur fond bleu, les points passent en blanc tout en conservant la croix rouge.</p></div>
+    </div>
+
+    <!-- DONT: éléments séparés -->
+    <div class="usage-card dont">
+      <div class="usage-card-visual" style="background:#FFF0F0;position:relative;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 130 500 260" style="opacity:0.45;">
+          <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/>
+          <line x1="140" y1="290" x2="140" y2="380" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="195" y1="335" x2="85" y2="335" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+        </svg>
+        <div class="dont-line" style="transform:rotate(-5deg);"></div>
+      </div>
+      <div class="usage-card-info"><p class="usage-card-title" style="color:var(--red);">✗ À éviter</p><p class="usage-card-desc">Ne pas dissocier la croix et les points. Le logo est un tout indissociable.</p></div>
+    </div>
+
+    <!-- DO: noir -->
+    <div class="usage-card do">
+      <div class="usage-card-visual" style="background:var(--black);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260">
+          <text style="fill:#ffffff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+          <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+          <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+        </svg>
+      </div>
+      <div class="usage-card-info"><p class="usage-card-title" style="color:var(--blue);">✓ À faire</p><p class="usage-card-desc">Sur fond noir, les points restent bleus et la croix rouge. Contrastes préservés.</p></div>
+    </div>
+  </div>
+
+  <!-- Zone exclusion -->
+  <div style="margin-top:80px;">
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:8px;">Zone d'exclusion</h3>
+    <p style="font-size:14px;color:#666;margin-bottom:32px;">Maintenir un espace minimum autour du logo équivalent à la hauteur de la croix.</p>
+    <div style="display:inline-block;border:2px dashed var(--blue);padding:32px;position:relative;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260" width="380">
+        <text style="fill:#002bff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+        <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+        <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+      </svg>
+      <div style="position:absolute;top:6px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;color:var(--blue);white-space:nowrap;">1× hauteur croix</div>
+    </div>
+  </div>
+</section>
+
+<!-- PATTERN -->
+<section class="pattern-section" id="applications">
+  <div class="section-label">05 — Éléments graphiques</div>
+  <h2>Le Langage Visuel</h2>
+  <p style="font-size:16px;color:rgba(255,255,255,0.6);max-width:560px;line-height:1.7;margin-bottom:64px;">
+    Les points carrés arrondis et la croix sont les deux briques fondamentales du langage graphique. Ils peuvent être déclinés librement sur les supports de communication.
+  </p>
+
+  <div style="display:flex;gap:48px;flex-wrap:wrap;align-items:center;margin-bottom:64px;">
+    <div style="display:flex;gap:16px;align-items:flex-end;">
+      <div class="pc blue lg"></div>
+      <div class="pc red lg"></div>
+      <div style="display:flex;flex-direction:column;gap:16px;"><div class="pc blue md"></div><div class="pc red md"></div></div>
+    </div>
+    <!-- mark white -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="158 148 380 220" width="180">
+      <rect fill="white" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="white" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+      <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+    </svg>
+    <div style="display:grid;grid-template-columns:repeat(4,16px);gap:8px;">
+      <div class="pc grey sm"></div><div class="pc grey sm"></div><div class="pc grey sm"></div><div class="pc grey sm"></div>
+      <div class="pc grey sm"></div><div class="pc grey sm"></div><div class="pc grey sm"></div><div class="pc grey sm"></div>
+      <div class="pc grey sm"></div><div class="pc grey sm"></div><div class="pc grey sm"></div><div class="pc grey sm"></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;">
+    <div style="background:rgba(255,255,255,0.05);padding:32px;border-radius:2px;">
+      <div style="font-size:48px;color:var(--red);font-weight:300;line-height:1;margin-bottom:16px;">+</div>
+      <p style="font-size:13px;font-weight:600;color:white;margin-bottom:8px;">La Croix</p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;">Toujours en rouge. Symbole de rassemblement et d'addition.</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);padding:32px;border-radius:2px;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="270 140 280 230" width="70" style="display:block;margin-bottom:16px;">
+        <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/>
+      </svg>
+      <p style="font-size:13px;font-weight:600;color:white;margin-bottom:8px;">Les Points</p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;">En bleu sur blanc/noir, en blanc sur fond bleu. Carrés arrondis.</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);padding:32px;border-radius:2px;">
+      <div style="display:flex;gap:8px;margin-bottom:16px;"><div class="pc blue md"></div><div class="pc red md"></div></div>
+      <p style="font-size:13px;font-weight:600;color:white;margin-bottom:8px;">Compositions</p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;">Formes bleues et rouges peuvent coexister en grands formats décoratifs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section class="app-section">
+  <div class="section-label">06 — Applications</div>
+  <h2>Mises en application</h2>
+  <div class="app-grid">
+
+    <div class="app-card app-card-blue" style="flex-direction:column;justify-content:space-between;align-items:flex-start;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260">
+        <text style="fill:#ffffff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+        <rect fill="#ffffff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="#ffffff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#ffffff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+        <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+      </svg>
+      <div style="align-self:flex-start;"><p style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;">En-tête / Papeterie</p><p style="font-size:16px;font-family:'DM Serif Display',serif;color:white;">Fond bleu — usage principal</p></div>
+    </div>
+
+    <div class="app-card app-card-white" style="flex-direction:column;justify-content:center;align-items:center;gap:12px;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260">
+        <text style="fill:#002bff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+        <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+        <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+      </svg>
+      <p style="font-size:10px;color:var(--grey);text-align:center;">Badge, tampon, papeterie blanche</p>
+    </div>
+
+    <div class="app-card app-card-black" style="flex-direction:column;justify-content:space-between;align-items:flex-start;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 800 260">
+        <text style="fill:#ffffff;font-family:NewScienceSerif-Regular,'New Science Serif';font-size:17.98px;" transform="translate(551.5 259.14)"><tspan x="0" y="0">French Artists Collective</tspan></text>
+        <rect fill="#002bff" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="#002bff" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="#002bff" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+        <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+      </svg>
+      <div style="align-self:flex-start;"><p style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;">Fond sombre</p><p style="font-size:16px;font-family:'DM Serif Display',serif;color:white;">Supports premium</p></div>
+    </div>
+
+    <div class="app-card app-card-blue" style="flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden;">
+      <div style="position:absolute;bottom:-30px;right:-30px;opacity:0.15;"><div style="width:200px;height:200px;border-radius:50%;background:var(--red);"></div></div>
+      <div style="font-size:72px;color:var(--red);font-weight:300;line-height:1;position:relative;z-index:1;">+</div>
+      <div style="position:relative;z-index:1;"><p style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;">Affiche / Poster</p><p style="font-size:16px;font-family:'DM Serif Display',serif;color:white;">La croix comme élément graphique autonome</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <p class="footer-title">French Artists Collective</p>
+    <p class="footer-meta" style="margin-top:8px;">Brand Guidelines — Version 1.0 — 2026</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:20px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="158 148 380 220" height="40">
+      <rect fill="white" x="275.8" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="336.07" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="275.8" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="362" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="299.27" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="335.76" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(626.7 -80.05) rotate(83.39)"/><rect fill="white" x="405.58" y="148.07" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="465.85" y="172.16" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="405.58" y="317.11" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="491.78" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="429.04" y="230.83" width="45.05" height="45.05" rx="22.53" ry="22.53"/><rect fill="white" x="465.53" y="289.24" width="45.05" height="45.05" rx="22.53" ry="22.53" transform="translate(741.53 -208.96) rotate(83.39)"/>
+      <line x1="220.05" y1="193.12" x2="220.05" y2="317.11" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/><line x1="282.04" y1="255.12" x2="158.05" y2="255.12" stroke="#e20613" stroke-width="3.97" stroke-miterlimit="10"/>
+    </svg>
+    <p style="font-size:12px;opacity:0.5;max-width:200px;line-height:1.5;">Usage interne et partenaires officiels uniquement.</p>
+  </div>
+</footer>
+
+</body>
+</html>
